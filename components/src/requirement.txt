@@ -1,0 +1,1 @@
+Mini project: a login form component (username + password inputs, submit button that shows a welcome message) in your Vite app
