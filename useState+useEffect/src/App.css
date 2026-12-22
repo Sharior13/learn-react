@@ -1,0 +1,177 @@
+/* Main stage */
+section:first-of-type {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 8.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.5rem;
+}
+
+/* Thoughts container */
+.thoughts-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: auto;
+  padding-top: 1rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+/* Each thought as a puffy floating cloud */
+.thought {
+  position: relative;
+  margin: 0;
+  max-width: min(92%, 440px);
+  padding: 1rem 1.65rem;
+  border-radius: 999px;
+  background: var(--cloud-bg);
+  border: 1.5px solid var(--cloud-border);
+  box-shadow: var(--shadow), inset 0 -6px 14px rgba(168, 206, 240, 0.32);
+  backdrop-filter: blur(10px);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink);
+
+  /* Hold visibility until close to the 15s removal so it doesn't sit invisible */
+  animation: thoughtLifecycle 15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Decorative cloud lobes */
+.thought::before,
+.thought::after {
+  content: "";
+  position: absolute;
+  background: var(--cloud-bg);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.thought::before {
+  width: 68px;
+  height: 44px;
+  top: -18px;
+  left: 22%;
+}
+
+.thought::after {
+  width: 52px;
+  height: 36px;
+  top: -12px;
+  right: 24%;
+}
+
+/* Subtle horizontal offset without shifting lifecycle timing or margins */
+.thought:nth-child(odd) {
+  --offset-x: -18px;
+}
+
+.thought:nth-child(even) {
+  --offset-x: 18px;
+}
+
+@keyframes thoughtLifecycle {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translate3d(var(--offset-x, 0px), 18px, 0) scale(0.94);
+  }
+  6% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(var(--offset-x, 0px), 0px, 0) scale(1);
+  }
+  86% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(var(--offset-x, 0px), -16px, 0) scale(1);
+  }
+  100% {
+    opacity: 0.12;
+    filter: blur(4px);
+    transform: translate3d(var(--offset-x, 0px), -28px, 0) scale(0.97);
+  }
+}
+
+/* Bottom input dock */
+form {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  width: min(92vw, 540px);
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 16px 36px rgba(30, 64, 104, 0.16);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 2;
+}
+
+form h4 {
+  flex: 1 0 100%;
+  margin: 0 0 0.15rem 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+form input[type="text"] {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 0.72rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 0.98rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+
+form button[type="submit"] {
+  padding: 0.72rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4f93ff, var(--accent));
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+form button[type="submit"]:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.34);
+}
+
+form button[type="submit"]:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thought {
+    animation: none;
+  }
+}

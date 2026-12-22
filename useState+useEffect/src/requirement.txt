@@ -1,0 +1,2 @@
+Mini project: 'Passing Thoughts' 
+- add a thought and it disappears after 15 seconds (useState + useEffect with a timeout and cleanup)
